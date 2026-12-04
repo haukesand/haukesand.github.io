@@ -281,7 +281,14 @@ blockquote {
   gap: 0.4rem;
   margin: 0 0 1rem;
 
-  .bib-theme {
+  .bib-views {
+    display: flex;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+
+  .bib-theme,
+  .bib-view {
     font-family: $swiss-sans;
     font-size: 0.62rem;
     font-weight: 600;

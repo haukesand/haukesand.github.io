@@ -76,6 +76,7 @@ def parse_entry(e: dict) -> dict:
         "award": tidy(e.get("award", "")),
         "pubtype": strip_braces(e.get("pubtype", "other")),
         "type": e.get("ENTRYTYPE", ""),
+        "arxiv": strip_braces(e.get("arxiv", "")),
         "selected": (e.get("selected", "").lower() == "true"),
     }
 

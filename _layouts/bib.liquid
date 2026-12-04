@@ -1,7 +1,14 @@
 ---
 ---
+{% assign month_names = 'jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec' | split: ',' %}
+{% assign month_key = entry.month | default: '' | downcase | slice: 0, 3 %}
+{% assign month_num = 13 %}
+{% for month_name in month_names -%}
+  {%- if month_name == month_key %}{% assign month_num = forloop.index %}{% endif -%}
+{%- endfor %}
 <div
   class="row"
+  data-date="{{ entry.year }}-{% if month_num < 10 %}0{% endif %}{{ month_num }}"
   {% if entry.theme %}
     data-themes="{{ entry.theme }}"
   {% endif %}
@@ -158,6 +165,8 @@
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
+    {% elsif entry.type == 'misc' and entry.howpublished %}
+      {% capture entrytype %}<em>{{ entry.howpublished }}</em>{% endcapture %}
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}

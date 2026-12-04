@@ -1,24 +1,32 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
-// Filters the publication list two ways, combined: a text search (the
-// #bibsearch input, or a #hash) and a theme chip (.bib-themes buttons, or
-// #theme=key). Entries carry their themes in a data-themes attribute, on the
-// entry itself or on a child element.
+// Filters and orders the publication list. Entries can be filtered by text
+// (the #bibsearch input) and by theme chip (.bib-themes), combined, and shown
+// grouped by type (the page's own sections, .pubs-by-type) or by year (the
+// same entries moved into year groups under .pubs-by-year). The state lives in
+// the hash: #theme=key&view=year, or a plain search term or bib key.
 document.addEventListener("DOMContentLoaded", function () {
   const input = document.getElementById("bibsearch");
   const themeNav = document.querySelector(".bib-themes");
+  const byType = document.querySelector(".pubs-by-type");
+  const byYear = document.querySelector(".pubs-by-year");
   const ENTRY_SELECTOR = ".bibliography > li, .under-review > li";
   let activeTheme = "";
+  let activeView = "type";
 
   const entries = () => Array.from(document.querySelectorAll(ENTRY_SELECTOR));
-  const themesOf = (li) => {
-    const el = li.hasAttribute("data-themes") ? li : li.querySelector("[data-themes]");
-    return el
-      ? el
-          .getAttribute("data-themes")
-          .split(/[\s,]+/)
-          .filter(Boolean)
-      : [];
+  const dataOf = (li, name) => {
+    const el = li.hasAttribute(name) ? li : li.querySelector("[" + name + "]");
+    return el ? el.getAttribute(name) : "";
+  };
+  const themesOf = (li) =>
+    dataOf(li, "data-themes")
+      .split(/[\s,]+/)
+      .filter(Boolean);
+  // "YYYY-MM"; a bare year sorts to the top of that year, as in the CV.
+  const dateOf = (li) => {
+    const d = dataOf(li, "data-date");
+    return /^\d{4}$/.test(d) ? d + "-13" : d;
   };
 
   // Text pass: hide entries whose text does not contain the search term.
@@ -81,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
         element.classList.add("unloaded");
       }
     });
-    // Type sections on the publications page: h2.pubtype directly followed by its list.
+    // Sections on the publications page: h2.pubtype directly followed by its list.
     document.querySelectorAll("h2.pubtype").forEach((heading) => {
       const list = heading.nextElementSibling;
       if (!list || (list.tagName !== "OL" && list.tagName !== "UL")) return;
@@ -101,6 +109,60 @@ document.addEventListener("DOMContentLoaded", function () {
     hideEmptyGroups();
   };
 
+  const writeHash = () => {
+    const parts = [];
+    if (activeTheme) parts.push("theme=" + activeTheme);
+    if (activeView === "year") parts.push("view=year");
+    history.replaceState(null, "", parts.length ? "#" + parts.join("&") : window.location.pathname + window.location.search);
+  };
+
+  // By year: move every entry into year groups, newest first; by type: move
+  // them back to the lists they came from. The Map keeps the original order.
+  const home = new Map();
+  const setView = (view) => {
+    if (!byType || !byYear) view = "type";
+    if (view === "year" && activeView !== "year") {
+      const lis = entries();
+      lis.forEach((li) => home.set(li, li.parentElement));
+      const sorted = lis.map((li, i) => ({ li, d: dateOf(li), i })).sort((a, b) => (a.d === b.d ? a.i - b.i : a.d < b.d ? 1 : -1));
+      byYear.innerHTML = "";
+      let year = null;
+      let list = null;
+      sorted.forEach(({ li, d }) => {
+        const y = d.slice(0, 4) || "Undated";
+        if (y !== year) {
+          year = y;
+          const heading = document.createElement("h2");
+          heading.className = "pubtype";
+          heading.id = "year-" + y;
+          heading.append(y + " ");
+          heading.appendChild(document.createElement("span"));
+          list = document.createElement("ol");
+          list.className = "bibliography";
+          byYear.append(heading, list);
+        }
+        list.appendChild(li);
+      });
+      byYear.querySelectorAll("h2.pubtype").forEach((heading) => {
+        heading.querySelector("span").textContent = heading.nextElementSibling.children.length;
+      });
+      byType.hidden = true;
+      byYear.hidden = false;
+    } else if (view === "type" && activeView === "year") {
+      home.forEach((list, li) => list.appendChild(li));
+      home.clear();
+      byYear.innerHTML = "";
+      byYear.hidden = true;
+      byType.hidden = false;
+    }
+    activeView = view;
+    if (themeNav) {
+      themeNav.querySelectorAll(".bib-view").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+      });
+    }
+  };
+
   const setTheme = (theme, updateHash) => {
     if (!themeNav || !themeNav.querySelector('.bib-theme[data-theme="' + theme + '"]')) theme = "";
     activeTheme = theme;
@@ -109,9 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
         btn.setAttribute("aria-pressed", String(btn.dataset.theme === theme));
       });
     }
-    if (updateHash) {
-      history.replaceState(null, "", theme ? "#theme=" + theme : window.location.pathname + window.location.search);
-    }
+    if (updateHash) writeHash();
     filterItems(input.value);
   };
 
@@ -128,18 +188,27 @@ document.addEventListener("DOMContentLoaded", function () {
       // Clicking the active chip again goes back to all.
       btn.addEventListener("click", () => setTheme(btn.dataset.theme === activeTheme ? "" : btn.dataset.theme, true));
     });
+    themeNav.querySelectorAll(".bib-view").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setView(btn.dataset.view);
+        writeHash();
+        filterItems(input.value);
+      });
+    });
     themeNav.hidden = false;
   }
 
   const updateFromHash = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1));
-    if (hashValue.startsWith("theme=")) {
+    const raw = decodeURIComponent(window.location.hash.substring(1));
+    if (raw.includes("=")) {
+      const params = new URLSearchParams(raw);
       input.value = "";
-      setTheme(hashValue.slice("theme=".length), false);
+      setView(params.get("view") === "year" ? "year" : "type");
+      setTheme(params.get("theme") || "", false);
       return;
     }
-    input.value = hashValue;
-    filterItems(hashValue);
+    input.value = raw;
+    filterItems(raw);
   };
 
   // Only start filtering once there has been no input for 300 ms.

@@ -19,6 +19,15 @@ nav_order: 2
 {% include bib_search.liquid %}
 
 <div class="publications">
+<div class="pubs-by-type">
+
+{% capture npre %}{% bibliography_count --query @*[pubtype=preprint]* %}{% endcapture %}
+{% if npre != "0" %}
+
+<h2 class="pubtype" id="preprints">Preprints <span>{{ npre }} · not yet peer-reviewed</span></h2>
+{% bibliography --group_by none --query @*[pubtype=preprint]* %}
+
+{% endif %}
 
 {% assign ur = site.data.resume["under-review"] %}
 {% if ur and ur.size > 0 %}
@@ -26,7 +35,7 @@ nav_order: 2
 <h2 class="pubtype" id="under-review">Under review <span>{{ ur.size }}</span></h2>
 <ol class="bibliography under-review">
 {% for u in ur %}
-  <li data-themes="{{ u.themes | join: ' ' }}">
+  <li data-themes="{{ u.themes | join: ' ' }}" data-date="{{ u.releaseDate }}">
     <div class="row">
       <div class="col col-sm-2 abbr">
         {% if u.arxiv %}<abbr class="badge rounded w-100"><a href="https://arxiv.org/abs/{{ u.arxiv }}">arXiv</a></abbr>{% endif %}
@@ -70,4 +79,6 @@ nav_order: 2
 <h2 class="pubtype" id="other">Other <span>{% bibliography_count --query @*[pubtype=other]* %} · thesis, non-archival</span></h2>
 {% bibliography --group_by none --query @*[pubtype=other]* %}
 
+</div>
+<div class="pubs-by-year" hidden></div>
 </div>

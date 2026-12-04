@@ -1,5 +1,30 @@
 [
   {
+    "key": "Sandhaus2026-persuading",
+    "authors": [
+      "Hauke Sandhaus",
+      "Doris Maria Rhomberg",
+      "Helen Nissenbaum"
+    ],
+    "hauke_flags": [
+      true,
+      false,
+      false
+    ],
+    "year": "2026",
+    "month": "December",
+    "month_num": 12,
+    "title": "Persuading Metrics: How User Evaluation Data Shapes Professional Designers' Willingness to Reject Dark Patterns",
+    "venue": "arXiv preprint",
+    "abbr": "arXiv",
+    "note": "Under review",
+    "award": "",
+    "pubtype": "preprint",
+    "type": "misc",
+    "arxiv": "2612.04421",
+    "selected": false
+  },
+  {
     "key": "Sandhaus2026-deception",
     "authors": [
       "Hauke Sandhaus",
@@ -19,6 +44,7 @@
     "award": "",
     "pubtype": "journal",
     "type": "article",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -55,6 +81,7 @@
     "award": "",
     "pubtype": "organized",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -79,6 +106,7 @@
     "award": "",
     "pubtype": "workshop",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -107,6 +135,7 @@
     "award": "",
     "pubtype": "conference",
     "type": "inproceedings",
+    "arxiv": "2608.10194",
     "selected": true
   },
   {
@@ -131,6 +160,7 @@
     "award": "Best Late-Breaking Work Award at CHIWORK '26 (1 of 25)",
     "pubtype": "short",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -165,6 +195,7 @@
     "award": "",
     "pubtype": "organized",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -191,6 +222,7 @@
     "award": "",
     "pubtype": "workshop",
     "type": "inproceedings",
+    "arxiv": "2606.14054",
     "selected": false
   },
   {
@@ -231,6 +263,7 @@
     "award": "",
     "pubtype": "organized",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -257,6 +290,7 @@
     "award": "",
     "pubtype": "journal",
     "type": "article",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -279,6 +313,7 @@
     "award": "",
     "pubtype": "other",
     "type": "misc",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -305,6 +340,7 @@
     "award": "",
     "pubtype": "conference",
     "type": "inproceedings",
+    "arxiv": "2410.14048",
     "selected": true
   },
   {
@@ -335,6 +371,7 @@
     "award": "",
     "pubtype": "conference",
     "type": "inproceedings",
+    "arxiv": "2505.07085",
     "selected": true
   },
   {
@@ -365,6 +402,7 @@
     "award": "",
     "pubtype": "conference",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -393,6 +431,7 @@
     "award": "",
     "pubtype": "conference",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -429,6 +468,7 @@
     "award": "",
     "pubtype": "conference",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -453,6 +493,7 @@
     "award": "",
     "pubtype": "short",
     "type": "inproceedings",
+    "arxiv": "2408.15177",
     "selected": true
   },
   {
@@ -477,6 +518,7 @@
     "award": "",
     "pubtype": "workshop",
     "type": "inproceedings",
+    "arxiv": "2405.01467",
     "selected": false
   },
   {
@@ -499,6 +541,7 @@
     "award": "",
     "pubtype": "workshop",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": true
   },
   {
@@ -527,6 +570,7 @@
     "award": "Best Paper Honorable Mention at CHI '24",
     "pubtype": "conference",
     "type": "article",
+    "arxiv": "2401.10877",
     "selected": true
   },
   {
@@ -561,6 +605,7 @@
     "award": "",
     "pubtype": "organized",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -585,6 +630,7 @@
     "award": "",
     "pubtype": "short",
     "type": "inproceedings",
+    "arxiv": "2307.04247",
     "selected": true
   },
   {
@@ -619,6 +665,7 @@
     "award": "",
     "pubtype": "organized",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -647,6 +694,7 @@
     "award": "",
     "pubtype": "short",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -667,6 +715,7 @@
     "award": "",
     "pubtype": "workshop",
     "type": "inproceedings",
+    "arxiv": "2304.01157",
     "selected": true
   },
   {
@@ -691,6 +740,7 @@
     "award": "",
     "pubtype": "workshop",
     "type": "inproceedings",
+    "arxiv": "2304.06639",
     "selected": true
   },
   {
@@ -717,6 +767,7 @@
     "award": "",
     "pubtype": "conference",
     "type": "article",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -739,6 +790,7 @@
     "award": "",
     "pubtype": "short",
     "type": "inproceedings",
+    "arxiv": "",
     "selected": false
   },
   {
@@ -759,6 +811,7 @@
     "award": "",
     "pubtype": "other",
     "type": "misc",
+    "arxiv": "",
     "selected": false
   }
 ]
