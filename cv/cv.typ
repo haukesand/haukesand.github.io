@@ -42,7 +42,7 @@
     label(name),
     body,
   )
-  v(0.9em)
+  v(0.8em)
 }
 
 // One work / education entry: header line + metadata + body
@@ -218,7 +218,11 @@
   } else if p.year != "" {
     p.year
   } else { "" }
-  let venue-part = if p.venue != "" { text(" ") + emph(p.venue) + text(".") } else { text("") }
+  // Only preprints show and link their arXiv id; published papers keep the venue alone.
+  let arxiv = if p.pubtype == "preprint" { p.at("arxiv", default: "") } else { "" }
+  let venue-part = if p.venue != "" {
+    text(" ") + (if arxiv != "" { link("https://arxiv.org/abs/" + arxiv, emph(p.venue + " arXiv:" + arxiv)) } else { emph(p.venue) }) + text(".")
+  } else { text("") }
   let note-part = if p.note != "" { text(" · ") + emph(p.note) } else { text("") }
   let award = p.at("award", default: "")
   let award-part = if award != "" { text(" · ") + text(fill: accent, weight: "bold")[#award] } else { text("") }
@@ -235,7 +239,7 @@
   ("other",      "Other", "thesis, non-archival"),
 )
 // sticky: the label always moves to the next page together with its first item
-#let sub-heading(name, hint, n) = block(sticky: true, above: 0.9em, below: 0.4em)[
+#let sub-heading(name, hint, n) = block(sticky: true, above: 0.6em, below: 0.3em)[
   #text(size: 7.5pt, weight: "bold", tracking: 0.08em)[#upper(name)]#text(size: 7.5pt, fill: muted)[ · #n#if hint != "" [ · #hint]]
 ]
 // Names given as plain strings (under-review list in resume.json); bold Hauke.
@@ -250,10 +254,19 @@
 #let scholar = yaml("../_data/scholar.yml")
 #let pubs-body = {
   set list(indent: 0.4em, body-indent: 0.35em)
+  // Tighter than the page default so the list stays within five pages.
+  set par(spacing: 0.4em, leading: 0.47em)
   // Profile totals from Google Scholar, refreshed weekly by bin/scholar-metrics.
-  block(below: 0.7em)[
-    #text(size: 8pt, fill: muted)[#papers.len() publications · #scholar.citations citations · h-index #scholar.h_index · #link(scholar.profile)[Google Scholar], #format-date(scholar.updated)]
+  block(below: 0.5em)[
+    #text(size: 8pt, fill: muted)[#papers.filter(p => p.pubtype != "preprint").len() publications · #scholar.citations citations · h-index #scholar.h_index · #link(scholar.profile)[Google Scholar], #format-date(scholar.updated)]
   ]
+  let pre = papers.filter(p => p.pubtype == "preprint")
+  if pre.len() > 0 {
+    sub-heading("Preprints", "not yet peer-reviewed", pre.len())
+    for p in pre [
+      - #pub-item(p)
+    ]
+  }
   let ur = resume.at("under-review", default: ())
   if ur.len() > 0 {
     sub-heading("Under review", "", ur.len())
