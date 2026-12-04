@@ -1031,27 +1031,6 @@ a.project-tile {
   }
 }
 
-.publications .under-review {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1rem;
-
-  li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--global-divider-color);
-    font-size: 0.9rem;
-
-    .title {
-      font-weight: 700;
-    }
-
-    .venue {
-      color: var(--global-text-color-light);
-      font-size: 0.8rem;
-    }
-  }
-}
-
 // Project detail pages: a row of small cards (image, heading, paragraph).
 .project-cards {
   display: grid;

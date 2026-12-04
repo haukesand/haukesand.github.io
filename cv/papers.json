@@ -58,6 +58,30 @@
     "selected": false
   },
   {
+    "key": "Sandhaus2026-ithink",
+    "authors": [
+      "Hauke Sandhaus",
+      "Ruixiang Han",
+      "Wendy Ju"
+    ],
+    "hauke_flags": [
+      true,
+      false,
+      false
+    ],
+    "year": "2026",
+    "month": "October",
+    "month_num": 10,
+    "title": "“I Think We Did This”: GenAI Contributes to Erosion of Ownership and Design Intention in Group Design Work",
+    "venue": "“Nobody Did This” Workshop on Agent-Mediated Collaboration at CSCW '26",
+    "abbr": "CSCW Workshop",
+    "note": "Workshop paper at CSCW '26 (workshop I co-organized)",
+    "award": "",
+    "pubtype": "workshop",
+    "type": "inproceedings",
+    "selected": false
+  },
+  {
     "key": "Harvey2026-aies",
     "authors": [
       "Emma Harvey",

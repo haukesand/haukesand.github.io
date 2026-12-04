@@ -24,14 +24,32 @@ nav_order: 2
 {% if ur and ur.size > 0 %}
 
 <h2 class="pubtype" id="under-review">Under review <span>{{ ur.size }}</span></h2>
-<ul class="under-review">
+<ol class="bibliography under-review">
 {% for u in ur %}
   <li data-themes="{{ u.themes | join: ' ' }}">
-    <span class="title">{{ u.name }}</span><br />
-    {% if u.summary %}{{ u.summary }}{% else %}{{ u.authors | join: ", " }}{% endif %} · <span class="venue">{{ u.publisher }}</span>
+    <div class="row">
+      <div class="col col-sm-2 abbr">
+        {% if u.arxiv %}<abbr class="badge rounded w-100"><a href="https://arxiv.org/abs/{{ u.arxiv }}">arXiv</a></abbr>{% endif %}
+        {% if u.preview %}
+          {% assign u_path = u.preview | prepend: '/assets/img/publication_preview/' %}
+          {% include figure.liquid loading="eager" path=u_path sizes="200px" class="preview z-depth-1 rounded" alt="" %}
+        {% endif %}
+      </div>
+      <div class="col-sm-8">
+        <div class="title">{{ u.name }}</div>
+        <div class="author">{% for a in u.authors %}{% if forloop.last and forloop.length > 1 %}and {% endif %}{% if a contains "Hauke" %}<em>{{ a }}</em>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
+        <div class="periodical"><em>{{ u.publisher }}</em></div>
+        {% if u.arxiv or u.html %}
+        <div class="links">
+          {% if u.arxiv %}<a href="https://arxiv.org/abs/{{ u.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv<span class="sr-only">: {{ u.name }}</span></a>{% endif %}
+          {% if u.html %}<a href="{{ u.html }}" class="btn btn-sm z-depth-0" role="button">HTML<span class="sr-only">: {{ u.name }}</span></a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
   </li>
 {% endfor %}
-</ul>
+</ol>
 {% endif %}
 
 <h2 class="pubtype" id="journal">Journal articles <span>{% bibliography_count --query @*[pubtype=journal]* %} · peer-reviewed</span></h2>

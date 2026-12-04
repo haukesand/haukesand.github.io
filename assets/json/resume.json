@@ -356,7 +356,9 @@
       "releaseDate": "2026-09",
       "authors": ["Hauke Sandhaus", "Doris Maria Rhomberg", "Helen Nissenbaum"],
       "summary": "Sandhaus, H., Rhomberg, D. M., Nissenbaum, H.",
-      "themes": ["autonomy"]
+      "themes": ["autonomy"],
+      "arxiv": "2612.04421",
+      "preview": "Mechanical_Marionette_Workbench.png"
     },
     {
       "name": "Autonomy by Design: Co-Designing a Framework to Evaluate Whether AI Interfaces Support User Autonomy",
@@ -365,14 +367,6 @@
       "authors": ["Hauke Sandhaus", "Jen Semler", "Helen Nissenbaum", "Qian Yang"],
       "summary": "Sandhaus, H., Semler, J., Nissenbaum, H., Yang, Q.",
       "themes": ["autonomy", "genai"]
-    },
-    {
-      "name": "I Think We Did This: Erosion and Reassertion of Students' Design Intention in AI-Saturated Work",
-      "publisher": "Under review",
-      "releaseDate": "2026-09",
-      "authors": ["Hauke Sandhaus", "Ruixiang Han", "Maria Teresa Parreira", "Wendy Ju"],
-      "summary": "Sandhaus, H., Han, R., Parreira, M. T., Ju, W.",
-      "themes": ["genai"]
     },
     {
       "name": "Values in Public Interest Tech: Practicing Conscientious Design",
@@ -405,6 +399,12 @@
       "publisher": "Proceedings of the 2026 Companion of the Computer-Supported Cooperative Work and Social Computing (Workshop co-organizer)",
       "releaseDate": "2026-11",
       "summary": "Imteyaz, K., Rifat, M. R., Ramesh, D., Rick, S. R., Hosio, S., Sandhaus, H., Sarkar, A., Riedl, C., Savage, S."
+    },
+    {
+      "name": "“I Think We Did This”: GenAI Contributes to Erosion of Ownership and Design Intention in Group Design Work",
+      "publisher": "“Nobody Did This” Workshop on Agent-Mediated Collaboration at CSCW '26 (Workshop paper at CSCW '26 (workshop I co-organized))",
+      "releaseDate": "2026-10",
+      "summary": "Sandhaus, H., Han, R., Ju, W."
     },
     {
       "name": "Context and Symmetry in Auditing: A Case Study of Skeleton Inference in Motion Capture",

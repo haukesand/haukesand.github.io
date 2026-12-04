@@ -258,7 +258,7 @@
   if ur.len() > 0 {
     sub-heading("Under review", "", ur.len())
     for u in ur [
-      - #render-names(u.at("authors", default: (u.summary,))) (#format-date(u.releaseDate)). #u.name. #emph(u.publisher).
+      - #render-names(u.at("authors", default: (u.summary,))) (#format-date(u.releaseDate)). #u.name. #emph(u.publisher).#if "arxiv" in u [ #link("https://arxiv.org/abs/" + u.arxiv)[arXiv:#u.arxiv].]
     ]
   }
   for (key, name, hint) in pub-groups {

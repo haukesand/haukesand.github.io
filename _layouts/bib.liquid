@@ -208,6 +208,11 @@
           >PsyArXiv<span class="sr-only">: {{ entry.title }}</span></a
         >
       {% endif %}
+      {% if entry.ssrn %}
+        <a href="{{ entry.ssrn }}" class="btn btn-sm z-depth-0" role="button"
+          >SSRN<span class="sr-only">: {{ entry.title }}</span></a
+        >
+      {% endif %}
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button" tabindex="0" aria-expanded="false"
           >Bib<span class="sr-only">TeX: {{ entry.title }}</span></a
