@@ -4,6 +4,6 @@ date: 2026-11-19 09:00:00-0500
 inline: true
 ---
 
-<img src="/assets/img/publication_preview/deception_phone_melt.png" alt="" style="float: right; width: 90px; margin: 0.15rem 0 0.5rem 0.75rem; border-radius: 4px;" />
+<img src="/assets/img/news/deception_ugly.jpg" alt="" style="float: right; width: 90px; margin: 0.15rem 0 0.5rem 0.75rem; border-radius: 4px;" />
 
 _Deception Is Ugly_ is out in the [Zeitschrift für Psychologie](https://doi.org/10.1027/2151-2604/a000635) (vol. 234, no. 4), with Doris Rhomberg. 126 social media users rated 15 dark patterns, and the ones they saw as deceptive were also the ones they found ugly. The accepted manuscript is open access on [PsyArXiv](https://doi.org/10.31234/osf.io/bhfrz_v2).
