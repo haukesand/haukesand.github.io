@@ -1,11 +1,9 @@
 ---
 layout: post
-date: 2026-06-03 09:00:00-0400
+date: 2026-11-19 09:00:00-0500
 inline: true
 ---
 
-<a class="zoom-photo" href="/assets/img/news/VAP-Pitech-Workshop2026.jpeg" target="_blank" rel="noopener">
-  <img src="/assets/img/news/VAP-Pitech-Workshop2026-sdr.jpg" alt="Kickoff of the Conscientious Tech Design Workshop with Siegel PiTech PhD Impact Fellows, Cornell Tech" style="float: right; width: 90px; margin: 0.15rem 0 0.5rem 0.75rem; border-radius: 4px; cursor: zoom-in;" />
-</a>
+<img src="/assets/img/publication_preview/deception_phone_melt.png" alt="" style="float: right; width: 90px; margin: 0.15rem 0 0.5rem 0.75rem; border-radius: 4px;" />
 
-Kicked off the [Conscientious Tech Design Workshop](http://pitechethics.github.io) this summer (Wed, June 3) with the [Siegel PiTech](https://www.pi.tech.cornell.edu/pitech-phd-impact-fellowship) PhD Impact Fellows, supervised by [Prof. Helen Nissenbaum](https://tech.cornell.edu/people/helen-nissenbaum/), helping fellows explore the ethical dimensions of public interest technology in their own projects.
+_Deception Is Ugly_ is out in the [Zeitschrift für Psychologie](https://doi.org/10.1027/2151-2604/a000635) (vol. 234, no. 4), with Doris Rhomberg. 126 social media users rated 15 dark patterns, and the ones they saw as deceptive were also the ones they found ugly. The accepted manuscript is open access on [PsyArXiv](https://doi.org/10.31234/osf.io/bhfrz_v2).
