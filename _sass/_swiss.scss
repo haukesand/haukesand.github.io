@@ -404,6 +404,11 @@ blockquote {
   display: inline-block !important;
   width: auto !important;
   min-width: 0 !important;
+  // Long venues ("CHIWORK Workshop") wrap inside the thumbnail column
+  // instead of running into the title.
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
 
   a,
   div {
