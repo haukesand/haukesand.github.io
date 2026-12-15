@@ -750,7 +750,13 @@ article .zoom-photo img {
         padding: 0.22rem 0.45rem !important;
         min-width: 0 !important;
         width: auto !important;
-        white-space: nowrap;
+        // Short dates stay on one line; long labels such as
+        // "Summer 2025, Summer 2026" wrap inside the date column
+        // instead of running into the title.
+        display: inline-block;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.35;
       }
     }
   }
