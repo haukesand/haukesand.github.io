@@ -2,7 +2,7 @@
 layout: page
 title: Ethical Vibe Coding
 description: A three-week course for high school students who build real apps with AI coding tools while learning to spot bias, dark patterns, and their own responsibility.
-img: assets/img/projects/vibecoding.png
+img: assets/img/projects/vibecoding.webp
 years: Summer 2026
 status: finished
 with: Jonathan Segal, Wendy Ju
@@ -11,7 +11,7 @@ importance: 5
 related_publications: true
 ---
 
-<img class="project-hero" src="{{ '/assets/img/projects/vibecoding.png' | relative_url }}" alt="TECHIE 1121 Ethical Vibe Coding course site" />
+<img class="project-hero" src="{{ '/assets/img/projects/vibecoding.webp' | relative_url }}" alt="TECHIE 1121 Ethical Vibe Coding course site" />
 
 <div class="project-facts">
   <div><span class="k">Status</span>finished; course ran July 2026</div>

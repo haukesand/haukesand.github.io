@@ -2,7 +2,7 @@
 layout: page
 title: Human–AI Autonomy Rubric
 description: An evaluation rubric for whether an AI feature undermines, limits, respects, or supports a user's autonomy. Co-designed with 24 experts.
-img: assets/img/projects/rubric.png
+img: assets/img/projects/rubric.webp
 years: 2025 – now
 status: review
 status_label: paper under review
@@ -10,7 +10,7 @@ category: tools
 importance: 6
 ---
 
-<img class="project-hero" src="{{ '/assets/img/projects/rubric.png' | relative_url }}" alt="Human–AI Autonomy Rubric v12, interactive web version" />
+<img class="project-hero" src="{{ '/assets/img/projects/rubric.webp' | relative_url }}" alt="Human–AI Autonomy Rubric v12, interactive web version" />
 
 <div class="project-facts">
   <div><span class="k">Status</span>rubric v12 live; paper under review</div>

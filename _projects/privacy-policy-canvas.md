@@ -2,7 +2,7 @@
 layout: page
 title: The Privacy Policy Analysis Canvas
 description: A FigJam canvas that gets students to take a privacy policy apart with contextual integrity, and shows why notice alone cannot protect privacy.
-img: assets/img/projects/privacy-policy-canvas.png
+img: assets/img/projects/privacy-policy-canvas.webp
 years: 2024 – 2025
 status: finished
 with: Helen Nissenbaum
@@ -11,7 +11,7 @@ importance: 1
 related_publications: true
 ---
 
-<img class="project-hero" src="{{ '/assets/img/projects/privacy-policy-canvas.png' | relative_url }}" alt="A student-completed Privacy Policy Analysis Canvas for Figma's privacy policy" />
+<img class="project-hero" src="{{ '/assets/img/projects/privacy-policy-canvas.webp' | relative_url }}" alt="A student-completed Privacy Policy Analysis Canvas for Figma's privacy policy" />
 
 <div class="project-facts">
   <div><span class="k">Status</span>finished; template free to copy</div>

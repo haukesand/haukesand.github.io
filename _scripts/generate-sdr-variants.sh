@@ -11,6 +11,11 @@
 #   assets/img/news/<name>.jpg        ← committed, the HDR original
 #   assets/img/news/<name>-sdr.jpg    ← generated, used as inline thumbnail
 #
+# The SDR copy is also downscaled to ${width}px wide: news thumbnails render at
+# ~90 CSS px, and full-size iPhone photos (3+ MB) made the home page crawl on
+# slow connections (e.g. from China). The HDR original is only fetched when
+# someone opens the lightbox.
+#
 # This script is idempotent: it skips files whose -sdr.jpg already exists
 # and is newer than the source. Run locally before `bundle exec jekyll serve`
 # or let CI run it before `jekyll build` (see .github/workflows/deploy.yml).
@@ -20,7 +25,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 src_dir="assets/img/news"
-quality=88
+quality=82
+width=400
 
 # Pick an image tool: prefer ImageMagick `magick` (v7), fall back to
 # `convert` (v6), then sips on macOS.
@@ -50,13 +56,13 @@ for src in "$src_dir"/*.{jpg,jpeg}; do
   fi
   case "$tool" in
     magick)
-      magick "$src" -quality "$quality" "$sdr"
+      magick "$src" -resize "${width}x>" -strip -quality "$quality" "$sdr"
       ;;
     convert)
-      convert "$src" -quality "$quality" "$sdr"
+      convert "$src" -resize "${width}x>" -strip -quality "$quality" "$sdr"
       ;;
     sips)
-      sips -s format jpeg --setProperty formatOptions "$quality" "$src" --out "$sdr" >/dev/null
+      sips -s format jpeg --setProperty formatOptions "$quality" --resampleWidth "$width" "$src" --out "$sdr" >/dev/null
       ;;
   esac
   generated=$((generated + 1))

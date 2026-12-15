@@ -2,7 +2,7 @@
 layout: page
 title: Obfuscation.tech
 description: An open repository of obfuscation strategies for people who want to stay autonomous under pervasive surveillance and AI scraping.
-img: assets/img/projects/obfuscation.png
+img: assets/img/projects/obfuscation.webp
 years: 2026 – now
 status: started
 status_label: just started
@@ -11,7 +11,7 @@ category: tools
 importance: 4
 ---
 
-<img class="project-hero" src="{{ '/assets/img/projects/obfuscation.png' | relative_url }}" alt="obfuscation.tech landing page: Fight back against indecent infrastructures of power" />
+<img class="project-hero" src="{{ '/assets/img/projects/obfuscation.webp' | relative_url }}" alt="obfuscation.tech landing page: Fight back against indecent infrastructures of power" />
 
 <div class="project-facts">
   <div><span class="k">Status</span>just started (fall 2026)</div>
