@@ -275,54 +275,128 @@ blockquote {
 // ── Publications page: theme chips. Same tokens as the home-page value
 // pills; the pressed chip inverts. bibsearch.js fills the counts and
 // filters entries across the type sections.
-.bib-themes {
+// Chip rows above the publication list: themes, then a Venue chip that
+// opens a second row of venue chips (_includes/bib_themes.liquid).
+.bib-themes,
+.bib-venues {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0 0 1rem;
+}
 
-  .bib-views {
-    display: flex;
-    gap: 0.4rem;
-    margin-left: auto;
+.bib-venues {
+  margin-top: -0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.bib-theme,
+.bib-venue {
+  font-family: $swiss-sans;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0;
+  background: transparent;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+
+  .count {
+    font-weight: 400;
+    margin-left: 0.25em;
+    // The base sheet colors every span with the text color, which on the
+    // pressed chip is the background. Follow the chip instead.
+    color: inherit;
   }
 
-  .bib-theme,
+  &:hover {
+    color: var(--global-text-color);
+    border-color: var(--global-text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed="true"],
+  &.has-venue {
+    background: var(--global-text-color);
+    border-color: var(--global-text-color);
+    color: var(--global-bg-color);
+  }
+}
+
+.bib-venue-toggle {
+  margin-left: auto;
+
+  .count:empty {
+    display: none;
+  }
+
+  .caret::after {
+    content: "";
+    display: inline-block;
+    width: 0.35em;
+    height: 0.35em;
+    margin-left: 0.5em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.2em) rotate(45deg);
+    transition: transform 120ms ease-out;
+  }
+
+  &[aria-expanded="true"] .caret::after {
+    transform: translateY(0.1em) rotate(-135deg);
+  }
+}
+
+// Search box and the by type / by year switch on one row
+// (_includes/bib_search.liquid).
+.bib-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+
+  #bibsearch {
+    flex: 1 1 auto;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+}
+
+.bib-views {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border: 1px solid var(--global-text-color);
+
   .bib-view {
     font-family: $swiss-sans;
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    line-height: 1.6;
-    padding: 0.15rem 0.55rem;
-    border: 1px solid var(--global-divider-color);
+    line-height: 1;
+    padding: 0.55rem 0.8rem;
+    border: 0;
     border-radius: 0;
     background: transparent;
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     cursor: pointer;
-
-    .count {
-      font-weight: 400;
-      margin-left: 0.25em;
-      // The base sheet colors every span with the text color, which on the
-      // pressed chip is the background. Follow the chip instead.
-      color: inherit;
-    }
-
-    &:hover {
-      color: var(--global-text-color);
-      border-color: var(--global-text-color);
-    }
 
     &:focus-visible {
       outline: 2px solid var(--global-theme-color);
-      outline-offset: 2px;
+      outline-offset: -2px;
     }
 
     &[aria-pressed="true"] {
       background: var(--global-text-color);
-      border-color: var(--global-text-color);
       color: var(--global-bg-color);
     }
   }
@@ -392,7 +466,7 @@ blockquote {
 // square corners, weighty. Drop bootstrap's badge padding/pill shape.
 .publications ol.bibliography li .abbr abbr,
 .publications ol.bibliography li .abbr abbr.badge {
-  // The badge carries the venue note in its title; no dotted abbr underline.
+  // The badge opens a hover card (venue-tip.js); no dotted abbr underline.
   text-decoration: none !important;
   background-color: var(--global-theme-color) !important;
   color: var(--global-bg-color) !important;
@@ -1167,42 +1241,60 @@ a.project-tile {
   color: var(--global-text-color-light);
   margin-left: 0.4em;
   white-space: nowrap;
+
+  cursor: help;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
 }
 
-// Legend at the end of the publications page (_includes/venue_legend.liquid).
-.venue-legend {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 2rem;
+// Hover card for the venue badges and chips (assets/js/venue-tip.js).
+.venue-tip {
+  position: absolute;
+  z-index: 1030;
+  max-width: 22rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--global-text-color);
+  color: var(--global-bg-color);
   font-family: $swiss-sans;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: var(--global-text-color-light);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 90ms ease-out,
+    visibility 0s linear 90ms;
+  pointer-events: none;
 
-  li {
-    margin: 0 0 0.5rem;
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
   }
 
-  abbr.badge {
-    display: inline-block;
-    margin-right: 0.4em;
-    padding: 0.2rem 0.45rem;
-    border-radius: 0;
-    background-color: var(--global-theme-color);
-    color: var(--global-bg-color);
-    font-size: 0.62rem;
+  span {
+    display: block;
+    color: inherit;
+  }
+
+  .tip-name {
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    vertical-align: middle;
   }
 
-  .venue-name {
-    color: var(--global-text-color);
+  .tip-kind {
+    opacity: 0.85;
+  }
 
-    a {
-      color: inherit;
-    }
+  .tip-meta {
+    margin-top: 0.35rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.8;
   }
 }

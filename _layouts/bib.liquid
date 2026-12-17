@@ -6,9 +6,12 @@
 {% for month_name in month_names -%}
   {%- if month_name == month_key %}{% assign month_num = forloop.index %}{% endif -%}
 {%- endfor %}
+{% assign venue = site.data.venues[entry.abbr] %}
+{% assign venue_family = venue.family | default: entry.abbr %}
 <div
   class="row"
   data-date="{{ entry.year }}-{% if month_num < 10 %}0{% endif %}{{ month_num }}"
+  data-venue="{{ venue_family }}"
   {% if entry.theme %}
     data-themes="{{ entry.theme }}"
   {% endif %}
@@ -21,11 +24,14 @@
           {% if site.data.venues[entry.abbr].color != blank %}
             {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
           {%- endif -%}
-          {% assign venue = site.data.venues[entry.abbr] %}
-          {% capture venue_title %}{{ venue.name }}. {{ venue.kind }}{% if venue.rank %}. CORE {{ venue.rank }}{% endif %}{% if venue.h5 %}. h5-index {{ venue.h5 }}{% endif %}{% endcapture %}
+          {% capture venue_meta %}{% if venue.rank %}CORE {{ venue.rank }}{% endif %}{% if venue.rank and venue.h5 %} · {% endif %}{% if venue.h5 %}h5-index {{ venue.h5 }}{% endif %}{% endcapture %}
           <abbr
             class="badge rounded w-100"
-            title="{{ venue_title | strip | escape }}"
+            data-tip-name="{{ venue.name | escape }}"
+            data-tip-kind="{{ venue.kind | escape }}"
+            {% if venue_meta != '' %}
+              data-tip-meta="{{ venue_meta | strip }}"
+            {% endif %}
             {% if venue_style %}
               {{ venue_style }}
             {% endif -%}
@@ -194,7 +200,13 @@
     <div class="periodical">
       {{ periodical | strip }}
       {%- if site.data.venues[entry.abbr].rank %}
-        <span class="venue-rank" title="CORE 2023 conference rank">CORE {{ site.data.venues[entry.abbr].rank }}</span>
+        <span
+          class="venue-rank"
+          tabindex="0"
+          data-tip-name="CORE rank {{ venue.rank }}"
+          data-tip-kind="{% if venue.rank == 'A*' %}Top tier{% else %}Second tier{% endif %} of the CORE 2023 ranking of computing conferences, which grades venues from A* down to C"
+          >CORE {{ venue.rank -}}
+        </span>
       {%- endif %}
     </div>
     <div class="periodical">

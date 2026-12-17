@@ -1,6 +1,10 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  {% comment %} Keep the input on one line: this include is rendered inside Markdown, where indented lines become code. {% endcomment %}
+  {% comment %}
+    Search box and the by type / by year switch on one row. Kept on one line:
+    this include is rendered inside Markdown, where indented lines become code.
+    The switch stays hidden until bibsearch.js wires it up.
+  {% endcomment %}
   <!-- prettier-ignore -->
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter" aria-label="Filter publications">
+  <div class="bib-controls"><input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter" aria-label="Filter publications"><span class="bib-views" role="group" aria-label="Order" hidden><button type="button" class="bib-view" data-view="type" aria-pressed="true">By type</button><button type="button" class="bib-view" data-view="year" aria-pressed="false">By year</button></span></div>
 {% endif %}

@@ -1,17 +1,22 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 // Filters and orders the publication list. Entries can be filtered by text
-// (the #bibsearch input) and by theme chip (.bib-themes), combined, and shown
-// grouped by type (the page's own sections, .pubs-by-type) or by year (the
-// same entries moved into year groups under .pubs-by-year). The state lives in
-// the hash: #theme=key&view=year, or a plain search term or bib key.
+// (the #bibsearch input), by theme chip (.bib-themes) and by venue chip
+// (.bib-venues, a row the Venue chip opens), combined, and shown grouped by
+// type (the page's own sections, .pubs-by-type) or by year (the same entries
+// moved into year groups under .pubs-by-year). The state lives in the hash:
+// #theme=key&venue=CHI&view=year, or a plain search term or bib key.
 document.addEventListener("DOMContentLoaded", function () {
   const input = document.getElementById("bibsearch");
   const themeNav = document.querySelector(".bib-themes");
+  const venueRow = document.querySelector(".bib-venues");
+  const venueToggle = themeNav ? themeNav.querySelector(".bib-venue-toggle") : null;
+  const viewGroup = document.querySelector(".bib-views");
   const byType = document.querySelector(".pubs-by-type");
   const byYear = document.querySelector(".pubs-by-year");
   const ENTRY_SELECTOR = ".bibliography > li, .under-review > li";
   let activeTheme = "";
+  let activeVenue = "";
   let activeView = "type";
 
   const entries = () => Array.from(document.querySelectorAll(ENTRY_SELECTOR));
@@ -23,6 +28,8 @@ document.addEventListener("DOMContentLoaded", function () {
     dataOf(li, "data-themes")
       .split(/[\s,]+/)
       .filter(Boolean);
+  // The venue family from _data/venues.yml; under-review items have none.
+  const venueOf = (li) => dataOf(li, "data-venue");
   // "YYYY-MM"; a bare year sorts to the top of that year, as in the CV.
   const dateOf = (li) => {
     const d = dataOf(li, "data-date");
@@ -66,6 +73,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   };
 
+  // Venue pass: hide entries that are not at the active venue family.
+  const applyVenue = () => {
+    if (!activeVenue) return;
+    entries().forEach((li) => {
+      if (venueOf(li) !== activeVenue) li.classList.add("unloaded");
+    });
+  };
+
   const hideEmptyGroups = () => {
     // al-folio year groups: h2.bibliography followed by h3 and ol elements.
     document.querySelectorAll("h2.bibliography").forEach(function (element) {
@@ -106,12 +121,14 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
     applySearch(rawTerm || "");
     applyTheme();
+    applyVenue();
     hideEmptyGroups();
   };
 
   const writeHash = () => {
     const parts = [];
     if (activeTheme) parts.push("theme=" + activeTheme);
+    if (activeVenue) parts.push("venue=" + encodeURIComponent(activeVenue));
     if (activeView === "year") parts.push("view=year");
     history.replaceState(null, "", parts.length ? "#" + parts.join("&") : window.location.pathname + window.location.search);
   };
@@ -156,18 +173,16 @@ document.addEventListener("DOMContentLoaded", function () {
       byType.hidden = false;
     }
     activeView = view;
-    if (themeNav) {
-      themeNav.querySelectorAll(".bib-view").forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
-      });
-    }
+    document.querySelectorAll(".bib-view").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+    });
   };
 
   const setTheme = (theme, updateHash) => {
-    if (!themeNav || !themeNav.querySelector('.bib-theme[data-theme="' + theme + '"]')) theme = "";
+    if (!themeNav || !Array.from(themeNav.querySelectorAll(".bib-theme[data-theme]")).some((b) => b.dataset.theme === theme)) theme = "";
     activeTheme = theme;
     if (themeNav) {
-      themeNav.querySelectorAll(".bib-theme").forEach((btn) => {
+      themeNav.querySelectorAll(".bib-theme[data-theme]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.theme === theme));
       });
     }
@@ -175,27 +190,67 @@ document.addEventListener("DOMContentLoaded", function () {
     filterItems(input.value);
   };
 
+  const showVenueRow = (open) => {
+    if (!venueRow || !venueToggle) return;
+    venueRow.hidden = !open;
+    venueToggle.setAttribute("aria-expanded", String(open));
+  };
+
+  const setVenue = (venue, updateHash) => {
+    if (!venueRow || !Array.from(venueRow.querySelectorAll(".bib-venue")).some((b) => b.dataset.venue === venue && !b.hidden)) venue = "";
+    activeVenue = venue;
+    if (venueRow) {
+      venueRow.querySelectorAll(".bib-venue").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.venue === venue));
+      });
+    }
+    if (venueToggle) {
+      // The Venue chip names the active venue, so the choice stays visible
+      // when the row is folded away.
+      venueToggle.querySelector(".count").textContent = venue;
+      venueToggle.classList.toggle("has-venue", venue !== "");
+      if (venue) showVenueRow(true);
+    }
+    if (updateHash) writeHash();
+    filterItems(input.value);
+  };
+
   if (themeNav) {
     const counts = {};
+    const venueCounts = {};
     entries().forEach((li) => {
       themesOf(li).forEach((t) => {
         counts[t] = (counts[t] || 0) + 1;
       });
+      const v = venueOf(li);
+      if (v) venueCounts[v] = (venueCounts[v] || 0) + 1;
     });
-    themeNav.querySelectorAll(".bib-theme").forEach((btn) => {
+    themeNav.querySelectorAll(".bib-theme[data-theme]").forEach((btn) => {
       const count = btn.querySelector(".count");
       if (count && btn.dataset.theme) count.textContent = counts[btn.dataset.theme] || 0;
       // Clicking the active chip again goes back to all.
       btn.addEventListener("click", () => setTheme(btn.dataset.theme === activeTheme ? "" : btn.dataset.theme, true));
     });
-    themeNav.querySelectorAll(".bib-view").forEach((btn) => {
+    if (venueRow && venueToggle) {
+      venueRow.querySelectorAll(".bib-venue").forEach((btn) => {
+        const n = venueCounts[btn.dataset.venue] || 0;
+        btn.querySelector(".count").textContent = n;
+        btn.hidden = n === 0;
+        btn.addEventListener("click", () => setVenue(btn.dataset.venue === activeVenue ? "" : btn.dataset.venue, true));
+      });
+      venueToggle.addEventListener("click", () => showVenueRow(venueRow.hidden));
+    }
+    themeNav.hidden = false;
+  }
+  if (viewGroup) {
+    viewGroup.querySelectorAll(".bib-view").forEach((btn) => {
       btn.addEventListener("click", () => {
         setView(btn.dataset.view);
         writeHash();
         filterItems(input.value);
       });
     });
-    themeNav.hidden = false;
+    viewGroup.hidden = false;
   }
 
   const updateFromHash = () => {
@@ -204,6 +259,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const params = new URLSearchParams(raw);
       input.value = "";
       setView(params.get("view") === "year" ? "year" : "type");
+      activeTheme = "";
+      setVenue(params.get("venue") || "", false);
       setTheme(params.get("theme") || "", false);
       return;
     }
