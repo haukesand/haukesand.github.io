@@ -8,10 +8,25 @@
 {%- endfor %}
 {% assign venue = site.data.venues[entry.abbr] %}
 {% assign venue_family = venue.family | default: entry.abbr %}
+{% comment %} First author, or co-first author when the starred names include Hauke. {% endcomment %}
+{% assign is_first = false %}
+{% assign lead = entry.author_array | first %}
+{% assign lead_last = lead.last | regex_replace: '[*∗†‡§¶‖&^]', '' %}
+{% if site.scholar.last_name contains lead_last %}{% assign is_first = true %}{% endif %}
+{% if lead.last contains '*' %}
+  {% for author in entry.author_array %}
+    {% if author.last contains '*' %}
+      {% assign shared_last = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' %}
+      {% if site.scholar.last_name contains shared_last %}{% assign is_first = true %}{% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 <div
   class="row"
   data-date="{{ entry.year }}-{% if month_num < 10 %}0{% endif %}{{ month_num }}"
   data-venue="{{ venue_family }}"
+  data-pubtype="{{ entry.pubtype }}"
+  data-first="{{ is_first }}"
   {% if entry.theme %}
     data-themes="{{ entry.theme }}"
   {% endif %}

@@ -275,24 +275,46 @@ blockquote {
 // ── Publications page: theme chips. Same tokens as the home-page value
 // pills; the pressed chip inverts. bibsearch.js fills the counts and
 // filters entries across the type sections.
-// Chip rows above the publication list: themes, then a Venue chip that
-// opens a second row of venue chips (_includes/bib_themes.liquid).
-.bib-themes,
-.bib-venues {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+// Filter rows above the publication list (_includes/bib_themes.liquid):
+// a labelled row each for theme, the "only" toggles and the venues, which
+// stay folded until the Venue chip opens them.
+.bib-filters {
   margin: 0 0 1rem;
 }
 
-.bib-venues {
-  margin-top: -0.5rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--global-divider-color);
+.bib-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0 0 0.45rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
-.bib-theme,
-.bib-venue {
+// The chips wrap inside their own box, so a second line starts under the
+// first chip rather than under the row label.
+.bib-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bib-row-label {
+  flex: 0 0 3.1rem;
+  padding-top: 0.33rem;
+  font-family: $swiss-sans;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.bib-chip {
   font-family: $swiss-sans;
   font-size: 0.62rem;
   font-weight: 600;
@@ -305,6 +327,7 @@ blockquote {
   background: transparent;
   color: var(--global-text-color-light);
   cursor: pointer;
+  transition: opacity 120ms ease-out;
 
   .count {
     font-weight: 400;
@@ -314,7 +337,15 @@ blockquote {
     color: inherit;
   }
 
-  &:hover {
+  // Nothing would be left with the other filters as they are; the script
+  // also disables the button.
+  &.is-empty,
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:not(:disabled):hover {
     color: var(--global-text-color);
     border-color: var(--global-text-color);
   }
@@ -353,6 +384,34 @@ blockquote {
 
   &[aria-expanded="true"] .caret::after {
     transform: translateY(0.1em) rotate(-135deg);
+  }
+}
+
+// Shown when no entry passes the filters (_includes/bib_search.liquid).
+.bib-empty {
+  font-family: $swiss-sans;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+  margin: 1rem 0 2rem;
+
+  .bib-reset {
+    font: inherit;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--global-text-color);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+    }
   }
 }
 

@@ -1,10 +1,12 @@
 {% if site.data.themes %}
   {% comment %}
-    Theme chips, a "Venue" chip that opens a second row of venue chips, and the
-    hover-card data for each venue chip. Everything stays on one line and hidden
-    until bibsearch.js wires it up: this include is rendered inside Markdown,
-    where indented lines become code. Counts are filled in by the script.
-    Venue chips are one per family (see _data/venues.yml), in file order.
+    Filter rows above the publication list: theme chips, an "only" row with
+    the full-paper and first-author toggles plus a Venue chip that opens the
+    venue row, and the venue row itself (one chip per family, see
+    _data/venues.yml, in file order). Every row stays on one line and the nav
+    stays hidden until bibsearch.js wires it up: this include is rendered
+    inside Markdown, where indented lines become code. Counts are filled in
+    by the script and change with the other filters.
   {% endcomment %}
   {% assign venue_families = '' | split: '' %}
   {% for v in site.data.venues %}
@@ -13,7 +15,5 @@
   {% endfor %}
   {% assign venue_families = venue_families | uniq %}
   <!-- prettier-ignore -->
-  <nav class="bib-themes" aria-label="Filter publications" hidden><button type="button" class="bib-theme" data-theme="" aria-pressed="true">All</button>{% for t in site.data.themes %}<button type="button" class="bib-theme" data-theme="{{ t.key }}" aria-pressed="false">{{ t.label }} <span class="count"></span></button>{% endfor %}<button type="button" class="bib-theme bib-venue-toggle" aria-expanded="false" aria-controls="bib-venues">Venue <span class="count"></span><span class="caret" aria-hidden="true"></span></button></nav>
-  <!-- prettier-ignore -->
-  <div class="bib-venues" id="bib-venues" role="group" aria-label="Filter by venue" hidden>{% for f in venue_families %}{% assign fv = site.data.venues[f] %}{% capture fmeta %}{% if fv.rank %}CORE {{ fv.rank }}{% endif %}{% if fv.rank and fv.h5 %} · {% endif %}{% if fv.h5 %}h5-index {{ fv.h5 }}{% endif %}{% endcapture %}<button type="button" class="bib-venue" data-venue="{{ f }}" aria-pressed="false"{% if fv %} data-tip-name="{{ fv.name | escape }}" data-tip-kind="{{ fv.kind | escape }}"{% if fmeta != "" %} data-tip-meta="{{ fmeta | strip }}"{% endif %}{% endif %}>{{ f }} <span class="count"></span></button>{% endfor %}</div>
+  <nav class="bib-filters" aria-label="Filter publications" hidden><div class="bib-row" role="group" aria-label="Theme"><span class="bib-row-label" aria-hidden="true">Theme</span><div class="bib-chips"><button type="button" class="bib-chip bib-theme" data-theme="" aria-pressed="true">All <span class="count"></span></button>{% for t in site.data.themes %}<button type="button" class="bib-chip bib-theme" data-theme="{{ t.key }}" aria-pressed="false">{{ t.label }} <span class="count"></span></button>{% endfor %}</div></div><div class="bib-row" role="group" aria-label="Only"><span class="bib-row-label" aria-hidden="true">Only</span><div class="bib-chips"><button type="button" class="bib-chip bib-only" data-only="full" aria-pressed="false">Full papers <span class="count"></span></button><button type="button" class="bib-chip bib-only" data-only="first" aria-pressed="false">First author <span class="count"></span></button><button type="button" class="bib-chip bib-venue-toggle" aria-expanded="false" aria-controls="bib-venues">Venue <span class="count"></span><span class="caret" aria-hidden="true"></span></button></div></div><div class="bib-row bib-venues" id="bib-venues" role="group" aria-label="Venue" hidden><span class="bib-row-label" aria-hidden="true">Venue</span><div class="bib-chips"><button type="button" class="bib-chip bib-venue" data-venue="" aria-pressed="true">All <span class="count"></span></button>{% for f in venue_families %}{% assign fv = site.data.venues[f] %}{% capture fmeta %}{% if fv.rank %}CORE {{ fv.rank }}{% endif %}{% if fv.rank and fv.h5 %} · {% endif %}{% if fv.h5 %}h5-index {{ fv.h5 }}{% endif %}{% endcapture %}<button type="button" class="bib-chip bib-venue" data-venue="{{ f }}" aria-pressed="false"{% if fv %} data-tip-name="{{ fv.name | escape }}" data-tip-kind="{{ fv.kind | escape }}"{% if fmeta != "" %} data-tip-meta="{{ fmeta | strip }}"{% endif %}{% endif %}>{{ f }} <span class="count"></span></button>{% endfor %}</div></div></nav>
 {% endif %}

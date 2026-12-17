@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Grouped by type, newest first within each group. Every group except Preprints, Under review and Other went through peer review. Hover or tap a badge to see what the venue is.
+description: Grouped by type, newest first within each group. Every group except Preprints, Under review and Other went through peer review. Filter by theme, venue, full papers or first author; the counts follow. Hover or tap a badge to see what the venue is.
 nav: true
 nav_order: 2
 ---
@@ -35,7 +35,7 @@ nav_order: 2
 <h2 class="pubtype" id="under-review">Under review <span>{{ ur.size }}</span></h2>
 <ol class="bibliography under-review">
 {% for u in ur %}
-  <li data-themes="{{ u.themes | join: ' ' }}" data-date="{{ u.releaseDate }}">
+  <li data-themes="{{ u.themes | join: ' ' }}" data-date="{{ u.releaseDate }}" data-pubtype="review" data-first="{% if u.authors.first contains 'Hauke' %}true{% else %}false{% endif %}">
     <div class="row">
       <div class="col col-sm-2 abbr">
         {% if u.arxiv %}<abbr class="badge rounded w-100"><a href="https://arxiv.org/abs/{{ u.arxiv }}">arXiv</a></abbr>{% endif %}
