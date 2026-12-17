@@ -1,9 +1,97 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"
+# Venue notes for the badges on the publications page and the legend at its end.
+# Keyed by the `abbr` field in _bibliography/papers.bib.
+#   name  full venue name (tooltip and legend)
+#   kind  one plain-language line for readers outside HCI
+#   rank  CORE 2023 conference rank, where one exists
+#   h5    Google Scholar Metrics h5-index, December 2026, where listed
+#   url   makes the badge a link
+"CHI":
+  name: ACM CHI Conference on Human Factors in Computing Systems
+  kind: The main conference in human-computer interaction
+  rank: A*
+  h5: 139
+  url: https://chi.acm.org/
+"CHI Workshop":
+  name: Workshops at ACM CHI
+  kind: Workshop papers reviewed by the workshop organizers, and workshop proposals reviewed by the CHI workshops committee
+"CSCW":
+  name: ACM CSCW, Computer-Supported Cooperative Work and Social Computing
+  kind: The main venue for collaboration and social computing research; full papers appear in Proceedings of the ACM on Human-Computer Interaction
+  rank: A
+  h5: 88
+  url: https://cscw.acm.org/
+"CSCW Companion":
+  name: ACM CSCW companion proceedings
+  kind: Reviewed posters and short papers at the main collaboration and social computing conference
+  url: https://cscw.acm.org/
+"CSCW Workshop":
+  name: Workshops at ACM CSCW
+  kind: Workshop papers reviewed by the workshop organizers, and workshop proposals reviewed by the CSCW workshops committee
+"DIS":
+  name: ACM Designing Interactive Systems Conference
+  kind: The main conference for interaction design research
+  rank: A
+  h5: 54
+  url: https://dis.acm.org/
+"UIST Adjunct":
+  name: ACM UIST adjunct proceedings
+  kind: Reviewed posters and demos at the main conference for interface technology
+  url: https://uist.acm.org/
+"AutoUI":
+  name: ACM AutomotiveUI, International Conference on Automotive User Interfaces and Interactive Vehicular Applications
+  kind: The main conference for in-vehicle interaction research
+  h5: 27
+  url: https://www.auto-ui.org/
+"AutoUI WiP":
+  name: AutomotiveUI work-in-progress track
+  kind: Reviewed short papers in the AutomotiveUI adjunct proceedings
+  url: https://www.auto-ui.org/
+"AutoUI Workshop":
+  name: Workshops at AutomotiveUI
+  kind: Workshop proposals in the AutomotiveUI adjunct proceedings
+  url: https://www.auto-ui.org/
+"FAccT":
+  name: ACM Conference on Fairness, Accountability, and Transparency
+  kind: The main conference on fairness and accountability in computing
+  h5: 103
+  url: https://facctconference.org/
+"AIES":
+  name: AAAI/ACM Conference on AI, Ethics, and Society
+  kind: The main conference on the ethics of AI
+  h5: 62
+  url: https://www.aies-conference.com/
+"ITSC":
+  name: IEEE International Conference on Intelligent Transportation Systems
+  kind: The main IEEE conference on transportation systems
+  h5: 50
+  url: https://ieee-itss.org/conf/itsc/
+"ZfP":
+  name: Zeitschrift für Psychologie
+  kind: Peer-reviewed psychology journal published by Hogrefe, organised in topical issues
+  h5: 24
+  url: https://econtent.hogrefe.com/loi/zfp
+"CHIWORK":
+  name: ACM CHIWORK, Annual Symposium on Human-Computer Interaction for Work
+  kind: ACM symposium on how people work with technology; full papers in the main proceedings
+  url: https://chiwork.org/
+"CHIWORK LBW":
+  name: CHIWORK late-breaking work track
+  kind: Reviewed short papers in the CHIWORK proceedings
+  url: https://chiwork.org/
+"CHIWORK Workshop":
+  name: Workshops at CHIWORK
+  kind: Workshop papers in the CHIWORK adjunct proceedings
+  url: https://chiwork.org/
+"arXiv":
+  name: arXiv
+  kind: Preprint server; not peer-reviewed
+  url: https://arxiv.org/
+"Poster":
+  name: Poster
+  kind: Reviewed poster at NYC Privacy Day 2025
+"D TEX":
+  name: D_TEX International Textile Design Conference
+  kind: Proceedings volume published by Taylor & Francis
+"UT":
+  name: University of Twente
+  kind: Bachelor's thesis

@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Grouped by type, newest first within each group. Filter by theme or by text.
+description: Grouped by type, newest first within each group. Every group except Preprints, Under review and Other went through peer review. Filter by theme or by text; the venue badges are explained at the end.
 nav: true
 nav_order: 2
 ---
@@ -82,3 +82,5 @@ nav_order: 2
 </div>
 <div class="pubs-by-year" hidden></div>
 </div>
+
+{% include venue_legend.liquid %}

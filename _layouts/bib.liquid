@@ -21,8 +21,11 @@
           {% if site.data.venues[entry.abbr].color != blank %}
             {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
           {%- endif -%}
+          {% assign venue = site.data.venues[entry.abbr] %}
+          {% capture venue_title %}{{ venue.name }}. {{ venue.kind }}{% if venue.rank %}. CORE {{ venue.rank }}{% endif %}{% if venue.h5 %}. h5-index {{ venue.h5 }}{% endif %}{% endcapture %}
           <abbr
             class="badge rounded w-100"
+            title="{{ venue_title | strip | escape }}"
             {% if venue_style %}
               {{ venue_style }}
             {% endif -%}
@@ -190,6 +193,9 @@
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
+      {%- if site.data.venues[entry.abbr].rank %}
+        <span class="venue-rank" title="CORE 2023 conference rank">CORE {{ site.data.venues[entry.abbr].rank }}</span>
+      {%- endif %}
     </div>
     <div class="periodical">
       {{ entry.note | strip }}

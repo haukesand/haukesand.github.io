@@ -2,6 +2,13 @@
   {% comment %} One line: this include is also rendered inside Markdown, where indented lines become code. {% endcomment %}
   {% capture n_all %}{% bibliography_count %}{% endcapture %}
   {% capture n_pre %}{% bibliography_count --query @*[pubtype=preprint]* %}{% endcapture %}
+  {% capture n_journal %}{% bibliography_count --query @*[pubtype=journal]* %}{% endcapture %}
+  {% capture n_conf %}{% bibliography_count --query @*[pubtype=conference]* %}{% endcapture %}
+  {% capture n_short %}{% bibliography_count --query @*[pubtype=short]* %}{% endcapture %}
+  {% capture n_workshop %}{% bibliography_count --query @*[pubtype=workshop]* %}{% endcapture %}
+  {% capture n_org %}{% bibliography_count --query @*[pubtype=organized]* %}{% endcapture %}
+  {% assign n_full = n_journal | plus: n_conf %}
+  {% assign n_reviewed = n_full | plus: n_short | plus: n_workshop | plus: n_org %}
   <!-- prettier-ignore -->
-  <p class="scholar-metrics">{{ n_all | minus: n_pre }} publications · {{ site.data.scholar.citations }} citations · h-index {{ site.data.scholar.h_index }} · <a href="{{ site.data.scholar.profile }}">Google Scholar<span class="sr-only"> profile</span></a>, {{ site.data.scholar.updated | date: '%B %-d, %Y' }}</p>
+  <p class="scholar-metrics">{{ n_all | minus: n_pre }} publications · {{ n_reviewed }} peer-reviewed · {{ n_full }} full papers · {{ site.data.scholar.citations }} citations · h-index {{ site.data.scholar.h_index }} · <a href="{{ site.data.scholar.profile }}">Google Scholar<span class="sr-only"> profile</span></a>, {{ site.data.scholar.updated | date: '%B %-d, %Y' }}</p>
 {% endif %}

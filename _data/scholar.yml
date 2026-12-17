@@ -1,11 +1,11 @@
 # Written by bin/scholar-metrics (weekly via .github/workflows/scholar-metrics.yml).
 # Rendered on the CV page and in cv/cv.typ. Do not edit by hand.
 profile: https://scholar.google.com/citations?user=fZzd8BMAAAAJ
-citations: 314
-citations_recent: 305
-h_index: 10
+citations: 311
+citations_recent: 302
+h_index: 9
 h_index_recent: 9
-i10_index: 10
-i10_index_recent: 8
+i10_index: 9
+i10_index_recent: 7
 since_year: 2021
-updated: "2026-12-11"
+updated: "2026-12-17"

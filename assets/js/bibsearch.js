@@ -219,6 +219,15 @@ document.addEventListener("DOMContentLoaded", function () {
     timeoutId = setTimeout(() => filterItems(value), 300);
   });
 
+  // PDFs hosted on this site are mirrored by jsDelivr, which stays reachable
+  // where GitHub Pages is slow (mainland China). Swap the links for visitors there.
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  if (/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi)$/.test(timeZone) || /^zh-CN/i.test(navigator.language)) {
+    document.querySelectorAll('.publications a[href^="/assets/pdf/"]').forEach((a) => {
+      a.href = "https://cdn.jsdelivr.net/gh/haukesand/haukesand.github.io@master" + a.getAttribute("href");
+    });
+  }
+
   window.addEventListener("hashchange", updateFromHash);
   updateFromHash();
 });

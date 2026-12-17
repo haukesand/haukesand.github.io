@@ -392,6 +392,8 @@ blockquote {
 // square corners, weighty. Drop bootstrap's badge padding/pill shape.
 .publications ol.bibliography li .abbr abbr,
 .publications ol.bibliography li .abbr abbr.badge {
+  // The badge carries the venue note in its title; no dotted abbr underline.
+  text-decoration: none !important;
   background-color: var(--global-theme-color) !important;
   color: var(--global-bg-color) !important;
   border-radius: 0 !important;
@@ -1153,4 +1155,54 @@ a.project-tile {
 .publications .links a[role="button"]:focus-visible {
   outline: 2px solid var(--global-theme-color);
   outline-offset: 2px;
+}
+
+// Venue tier after the venue line (CORE rank from _data/venues.yml).
+.publications ol.bibliography li .periodical .venue-rank {
+  font-family: $swiss-sans;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+  margin-left: 0.4em;
+  white-space: nowrap;
+}
+
+// Legend at the end of the publications page (_includes/venue_legend.liquid).
+.venue-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  font-family: $swiss-sans;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+
+  li {
+    margin: 0 0 0.5rem;
+  }
+
+  abbr.badge {
+    display: inline-block;
+    margin-right: 0.4em;
+    padding: 0.2rem 0.45rem;
+    border-radius: 0;
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+
+  .venue-name {
+    color: var(--global-text-color);
+
+    a {
+      color: inherit;
+    }
+  }
 }

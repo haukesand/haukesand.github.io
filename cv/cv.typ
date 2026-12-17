@@ -258,7 +258,7 @@
   set par(spacing: 0.4em, leading: 0.47em)
   // Profile totals from Google Scholar, refreshed weekly by bin/scholar-metrics.
   block(below: 0.5em)[
-    #text(size: 8pt, fill: muted)[#papers.filter(p => p.pubtype != "preprint").len() publications · #scholar.citations citations · h-index #scholar.h_index · #link(scholar.profile)[Google Scholar], #format-date(scholar.updated)]
+    #text(size: 8pt, fill: muted)[#papers.filter(p => p.pubtype != "preprint").len() publications · #papers.filter(p => ("journal", "conference", "short", "workshop", "organized").contains(p.pubtype)).len() peer-reviewed · #papers.filter(p => ("journal", "conference").contains(p.pubtype)).len() full papers \ #scholar.citations citations · h-index #scholar.h_index · #link(scholar.profile)[Google Scholar], #format-date(scholar.updated)]
   ]
   let pre = papers.filter(p => p.pubtype == "preprint")
   if pre.len() > 0 {
