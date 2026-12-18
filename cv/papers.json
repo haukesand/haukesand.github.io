@@ -11,18 +11,45 @@
       false,
       false
     ],
-    "year": "2026",
-    "month": "December",
-    "month_num": 12,
+    "year": "2027",
+    "month": "May",
+    "month_num": 5,
     "title": "Persuading Metrics: How User Evaluation Data Shapes Professional Designers' Willingness to Reject Dark Patterns",
-    "venue": "arXiv preprint",
-    "abbr": "arXiv",
-    "note": "Under review",
+    "venue": "Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)",
+    "abbr": "CHI",
+    "note": "Accepted",
     "award": "",
-    "pubtype": "preprint",
-    "type": "misc",
+    "pubtype": "conference",
+    "type": "inproceedings",
     "arxiv": "2612.04421",
-    "selected": false
+    "selected": true
+  },
+  {
+    "key": "Sandhaus2027-ithink",
+    "authors": [
+      "Hauke Sandhaus",
+      "Ruixiang Han",
+      "Maria Teresa Parreira",
+      "Wendy Ju"
+    ],
+    "hauke_flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "year": "2027",
+    "month": "May",
+    "month_num": 5,
+    "title": "“I Think We Did This”: Erosion and Reassertion of Students' Design Intention in AI-Saturated Work",
+    "venue": "Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)",
+    "abbr": "CHI",
+    "note": "Accepted",
+    "award": "",
+    "pubtype": "conference",
+    "type": "inproceedings",
+    "arxiv": "",
+    "selected": true
   },
   {
     "key": "Sandhaus2026-deception",

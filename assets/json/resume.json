@@ -359,14 +359,6 @@
       "themes": ["autonomy", "genai"]
     },
     {
-      "name": "I Think We Did This: Erosion and Reassertion of Students' Design Intention in AI-Saturated Work",
-      "publisher": "Under review",
-      "releaseDate": "2026-09",
-      "authors": ["Hauke Sandhaus", "Ruixiang Han", "Maria Teresa Parreira", "Wendy Ju"],
-      "summary": "Sandhaus, H., Han, R., Parreira, M. T., Ju, W.",
-      "themes": ["genai"]
-    },
-    {
       "name": "Values in Public Interest Tech: Practicing Conscientious Design",
       "publisher": "Revise and resubmit",
       "releaseDate": "2026",
@@ -388,9 +380,15 @@
   "publications": [
     {
       "name": "Persuading Metrics: How User Evaluation Data Shapes Professional Designers' Willingness to Reject Dark Patterns",
-      "publisher": "arXiv preprint (Under review)",
-      "releaseDate": "2026-12",
+      "publisher": "Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27) (Accepted)",
+      "releaseDate": "2027-05",
       "summary": "Sandhaus, H., Rhomberg, D. M., Nissenbaum, H."
+    },
+    {
+      "name": "“I Think We Did This”: Erosion and Reassertion of Students' Design Intention in AI-Saturated Work",
+      "publisher": "Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27) (Accepted)",
+      "releaseDate": "2027-05",
+      "summary": "Sandhaus, H., Han, R., Parreira, M. T., Ju, W."
     },
     {
       "name": "Deception Is Ugly – Linking Aesthetic Judgment to Perceived Manipulation in Dark Patterns",
