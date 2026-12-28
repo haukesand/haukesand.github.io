@@ -21,6 +21,24 @@ nav_order: 2
 <div class="publications">
 <div class="pubs-by-type">
 
+<h2 class="pubtype" id="journal">Journal articles <span>{% bibliography_count --query @*[pubtype=journal]* %} · peer-reviewed</span></h2>
+{% bibliography --group_by none --query @*[pubtype=journal]* %}
+
+<h2 class="pubtype" id="conference">Conference papers <span>{% bibliography_count --query @*[pubtype=conference]* %} · full papers, peer-reviewed</span></h2>
+{% bibliography --group_by none --query @*[pubtype=conference]* %}
+
+<h2 class="pubtype" id="short">Short papers, posters &amp; late-breaking work <span>{% bibliography_count --query @*[pubtype=short]* %} · peer-reviewed</span></h2>
+{% bibliography --group_by none --query @*[pubtype=short]* %}
+
+<h2 class="pubtype" id="workshop">Workshop papers <span>{% bibliography_count --query @*[pubtype=workshop]* %}</span></h2>
+{% bibliography --group_by none --query @*[pubtype=workshop]* %}
+
+<h2 class="pubtype" id="organized">Workshops organized <span>{% bibliography_count --query @*[pubtype=organized]* %} · as co-organizer</span></h2>
+{% bibliography --group_by none --query @*[pubtype=organized]* %}
+
+<h2 class="pubtype" id="other">Other <span>{% bibliography_count --query @*[pubtype=other]* %} · thesis, non-archival</span></h2>
+{% bibliography --group_by none --query @*[pubtype=other]* %}
+
 {% capture npre %}{% bibliography_count --query @*[pubtype=preprint]* %}{% endcapture %}
 {% if npre != "0" %}
 
@@ -60,24 +78,6 @@ nav_order: 2
 {% endfor %}
 </ol>
 {% endif %}
-
-<h2 class="pubtype" id="journal">Journal articles <span>{% bibliography_count --query @*[pubtype=journal]* %} · peer-reviewed</span></h2>
-{% bibliography --group_by none --query @*[pubtype=journal]* %}
-
-<h2 class="pubtype" id="conference">Conference papers <span>{% bibliography_count --query @*[pubtype=conference]* %} · full papers, peer-reviewed</span></h2>
-{% bibliography --group_by none --query @*[pubtype=conference]* %}
-
-<h2 class="pubtype" id="short">Short papers, posters &amp; late-breaking work <span>{% bibliography_count --query @*[pubtype=short]* %} · peer-reviewed</span></h2>
-{% bibliography --group_by none --query @*[pubtype=short]* %}
-
-<h2 class="pubtype" id="workshop">Workshop papers <span>{% bibliography_count --query @*[pubtype=workshop]* %}</span></h2>
-{% bibliography --group_by none --query @*[pubtype=workshop]* %}
-
-<h2 class="pubtype" id="organized">Workshops organized <span>{% bibliography_count --query @*[pubtype=organized]* %} · as co-organizer</span></h2>
-{% bibliography --group_by none --query @*[pubtype=organized]* %}
-
-<h2 class="pubtype" id="other">Other <span>{% bibliography_count --query @*[pubtype=other]* %} · thesis, non-archival</span></h2>
-{% bibliography --group_by none --query @*[pubtype=other]* %}
 
 </div>
 <div class="pubs-by-year" hidden></div>

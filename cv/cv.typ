@@ -106,7 +106,7 @@
   align(right)[
     #text(size: 24pt, weight: "bold", tracking: -0.02em)[Hauke\ Sandhaus]
     #v(-0.2em)
-    #text(size: 8pt, fill: muted, tracking: 0.1em)[HCI RESEARCHER \ & UX TECHNOLOGIST]
+    #text(size: 8pt, fill: muted, tracking: 0.1em)[HCI RESEARCHER \ & CREATIVE TECHNOLOGIST]
   ],
   [
     #v(0.5em)
@@ -260,6 +260,15 @@
   block(below: 0.5em)[
     #text(size: 8pt, fill: muted)[#papers.filter(p => p.pubtype != "preprint").len() publications · #papers.filter(p => ("journal", "conference", "short", "workshop", "organized").contains(p.pubtype)).len() peer-reviewed · #papers.filter(p => ("journal", "conference").contains(p.pubtype)).len() full papers \ #scholar.citations citations · h-index #scholar.h_index · #link(scholar.profile)[Google Scholar], #format-date(scholar.updated)]
   ]
+  for (key, name, hint) in pub-groups {
+    let items = papers.filter(p => p.pubtype == key)
+    if items.len() == 0 { continue }
+    sub-heading(name, hint, items.len())
+    for p in items [
+      - #pub-item(p)
+    ]
+  }
+  // Work not yet published comes after everything published or accepted.
   let pre = papers.filter(p => p.pubtype == "preprint")
   if pre.len() > 0 {
     sub-heading("Preprints", "not yet peer-reviewed", pre.len())
@@ -272,14 +281,6 @@
     sub-heading("Under review", "", ur.len())
     for u in ur [
       - #render-names(u.at("authors", default: (u.summary,))) (#format-date(u.releaseDate)). #u.name. #emph(u.publisher).#if "arxiv" in u [ #link("https://arxiv.org/abs/" + u.arxiv)[arXiv:#u.arxiv].]
-    ]
-  }
-  for (key, name, hint) in pub-groups {
-    let items = papers.filter(p => p.pubtype == key)
-    if items.len() == 0 { continue }
-    sub-heading(name, hint, items.len())
-    for p in items [
-      - #pub-item(p)
     ]
   }
 }

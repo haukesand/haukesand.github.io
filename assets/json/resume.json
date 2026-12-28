@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Hauke Sandhaus",
-    "label": "HCI Researcher & UX Technologist",
+    "label": "HCI Researcher & Creative Technologist",
     "image": "",
     "email": "sandhaus@duck.com",
     "phone": "",
@@ -84,7 +84,8 @@
         "Improved User Experience Questionnaire (UEQ) benchmarks by 30% over state-of-the-art through inclusive design approaches",
         "Created high-fidelity AI prototypes using cutting-edge research papers and custom computer vision pipelines that were adopted for production development",
         "Conducted on-road studies for ambient in-cabin lighting systems that identified critical safety, comfort, and motion sickness factors for AV passengers",
-        "Prototyped LLM-based in-vehicle assistant interfaces, now in final stages before release",
+        "Prototyped AI-based in-vehicle assistant interfaces",
+        "Built a drone flight simulator",
         "Established GDPR-compliant research practices that were adopted across the VW Group",
         "Transferred vision projects to strategy teams; adopted by Porsche, Skoda, and Audi"
       ]
@@ -192,7 +193,7 @@
       "position": "Teaching Assistant in Interactive Device Design",
       "startDate": "Fall 2023, Fall 2025",
       "endDate": "Fall 2023, Fall 2025",
-      "summary": "Head TA in master level prototyping class. Maintained project code repository, labs, and oversaw grading. Updated the class for AI-codesign of technology; in Fall 2025 built WendyTA, an LLM-based teaching assistant for student projects. With Wendy Ju.",
+      "summary": "Head TA in master level prototyping class. Maintained project code repository, labs, and oversaw grading. Updated the class for AI-codesign of technology; in Fall 2025 built DesignTA, an LLM-based teaching assistant for student projects. With Wendy Ju.",
       "highlights": []
     },
     {
@@ -329,7 +330,7 @@
     },
     {
       "title": "Siegel Public Interest Technology Impact Fellowship",
-      "date": "2021-03",
+      "date": "2022-05",
       "awarder": "Cornell Tech",
       "summary": "Funded to work for not-for-profit organization YAI. YAI is one of the largest organizations in the U.S. providing children and adults with intellectual and developmental disabilities (I/DD) a comprehensive range of services."
     },
@@ -671,12 +672,12 @@
     },
     {
       "name": "Wendy Ju",
-      "title": "Associate Professor of Information Science",
+      "title": "Professor of Information Science",
       "affiliation": "Cornell Tech",
       "relationship": "Ph.D. co-advisor (Co-Chair)",
       "url": "https://tech.cornell.edu/people/wendy-ju/",
       "email": "wendyju@cornell.edu",
-      "reference": "Associate Professor of Information Science, Cornell Tech. Ph.D. co-advisor (Co-Chair).",
+      "reference": "Professor of Information Science, Cornell Tech. Ph.D. co-advisor (Co-Chair).",
       "context": "Ph.D. co-advisor and committee co-chair. Co-author on my work on human–autonomous vehicle interaction and on generative AI in HCI prototyping education, among them Co-Designing with Transformers (DIS '25), and co-instructor of the Ethical Vibe Coding course in summer 2026."
     },
     {
