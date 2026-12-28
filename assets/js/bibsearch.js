@@ -156,6 +156,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   };
 
+  // Group headings read "Journal articles <span>2 · peer-reviewed</span>":
+  // the number follows the filters, the rest of the label stays.
+  const updateGroupCounts = () => {
+    document.querySelectorAll("h2.pubtype").forEach((heading) => {
+      const span = heading.querySelector("span");
+      const list = heading.nextElementSibling;
+      if (!span || !list) return;
+      if (span.dataset.rest === undefined) span.dataset.rest = span.textContent.replace(/^\s*\d+/, "");
+      span.textContent = list.querySelectorAll(":scope > li:not(.unloaded)").length + span.dataset.rest;
+    });
+  };
+
   const filterItems = (rawTerm) => {
     document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
     applySearch(rawTerm || "");
@@ -164,6 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!passes(li, null)) li.classList.add("unloaded");
     });
     hideEmptyGroups();
+    updateGroupCounts();
     updateCounts();
     if (emptyNote) emptyNote.hidden = all.some((li) => !li.classList.contains("unloaded"));
   };
