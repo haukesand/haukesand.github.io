@@ -43,5 +43,12 @@ document.addEventListener("DOMContentLoaded", function () {
     loop: false,
     zoomable: true,
     moreLength: 0, // disable "See more" truncation of long captions
+    // Video slides (news clips) use Plyr; load it from jsDelivr like the rest
+    // of the site instead of cdn.plyr.io, which is slow or blocked in China.
+    plyr: {
+      css: "https://cdn.jsdelivr.net/npm/plyr@3.6.12/dist/plyr.css",
+      js: "https://cdn.jsdelivr.net/npm/plyr@3.6.12/dist/plyr.min.js",
+      config: { muted: true, loop: { active: true }, hideControls: true },
+    },
   });
 });
