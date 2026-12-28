@@ -1153,6 +1153,17 @@ nav[data-toggle="toc"] {
 .gdesc-inner {
   color: var(--global-text-color);
 }
+// Inline video slides (news clips): no white card around the clip.
+.glightbox-container .gslide-inline {
+  background: transparent;
+}
+.glightbox-container .gslide-inline .ginlined-content {
+  padding: 0;
+}
+.glightbox-container .gslide-inline,
+.glightbox-container .gslide-inline .ginlined-content {
+  height: auto !important; // GLightbox sets a fixed height; let the clip size itself
+}
 
 #toc-sidebar {
   z-index: 1;

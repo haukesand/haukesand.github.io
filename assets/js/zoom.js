@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var cell = anchor.closest("td");
     if (!cell) return;
     var clone = cell.cloneNode(true);
-    clone.querySelectorAll("a.zoom-photo").forEach(function (n) {
+    clone.querySelectorAll("a.zoom-photo, .zoom-inline").forEach(function (n) {
       n.remove();
     });
     var html = clone.innerHTML.trim();
@@ -43,12 +43,19 @@ document.addEventListener("DOMContentLoaded", function () {
     loop: false,
     zoomable: true,
     moreLength: 0, // disable "See more" truncation of long captions
-    // Video slides (news clips) use Plyr; load it from jsDelivr like the rest
-    // of the site instead of cdn.plyr.io, which is slow or blocked in China.
-    plyr: {
-      css: "https://cdn.jsdelivr.net/npm/plyr@3.6.12/dist/plyr.css",
-      js: "https://cdn.jsdelivr.net/npm/plyr@3.6.12/dist/plyr.min.js",
-      config: { muted: true, loop: { active: true }, hideControls: true },
-    },
+  });
+
+  // Clips sit in hidden inline slides (<div class="zoom-inline"><video>)
+  // rather than GLightbox video slides, which need Plyr and force 16:9.
+  // Only the clip on screen plays.
+  window.lightbox.on("slide_changed", function (e) {
+    if (e.prev && e.prev.slideNode)
+      e.prev.slideNode.querySelectorAll("video").forEach(function (v) {
+        v.pause();
+      });
+    if (e.current && e.current.slideNode)
+      e.current.slideNode.querySelectorAll("video").forEach(function (v) {
+        v.play();
+      });
   });
 });
