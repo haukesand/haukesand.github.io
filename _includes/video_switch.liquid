@@ -1,0 +1,53 @@
+{% comment %}
+  One video slot with two cuts: a wide walkthrough for desktops and a vertical reel for phones.
+  Picks the cut on load (narrow or portrait-tablet screens get the reel); a small link switches.
+  Without JS the wide cut shows and the link opens the reel file.
+  Params: wide, wide_poster, wide_label, reel, reel_poster, reel_label (paths are site-relative).
+{% endcomment %}
+<figure class="video-switch">
+  <video
+    class="video-switch-wide"
+    controls
+    playsinline
+    preload="none"
+    poster="{{ include.wide_poster | relative_url }}"
+    src="{{ include.wide | relative_url }}"
+    aria-label="{{ include.wide_label }}"
+  ></video>
+  <video
+    class="video-switch-reel"
+    controls
+    playsinline
+    preload="none"
+    poster="{{ include.reel_poster | relative_url }}"
+    src="{{ include.reel | relative_url }}"
+    aria-label="{{ include.reel_label }}"
+    hidden
+  ></video>
+  <figcaption class="video-switch-toggle">
+    <a href="{{ include.reel | relative_url }}" data-show="reel">{{ include.reel_label }}</a>
+    <a href="{{ include.wide | relative_url }}" data-show="wide" hidden>{{ include.wide_label }}</a>
+  </figcaption>
+</figure>
+<script>
+  (function () {
+    var box = document.currentScript && document.currentScript.previousElementSibling;
+    if (!box || !box.classList.contains('video-switch')) return;
+    var vids = { wide: box.querySelector('.video-switch-wide'), reel: box.querySelector('.video-switch-reel') };
+    var links = box.querySelectorAll('[data-show]');
+    function show(which) {
+      var other = which === 'reel' ? 'wide' : 'reel';
+      vids[other].pause();
+      vids[other].hidden = true;
+      vids[which].hidden = false;
+      for (var i = 0; i < links.length; i++) links[i].hidden = links[i].getAttribute('data-show') === which;
+    }
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        show(this.getAttribute('data-show'));
+      });
+    }
+    if (window.matchMedia('(max-width: 767px), (orientation: portrait) and (max-width: 1024px)').matches) show('reel');
+  })();
+</script>

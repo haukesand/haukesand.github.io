@@ -1162,6 +1162,52 @@ a.project-tile {
   margin: 0.5rem 0 1.5rem;
 }
 
+// Project video with a wide cut (desktop) and a vertical reel (phones); see _includes/video_switch.liquid.
+.video-switch {
+  margin: 0.5rem 0 1.5rem;
+
+  video {
+    display: block;
+    background: #000;
+    border: 1px solid var(--global-divider-color);
+  }
+
+  .video-switch-wide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-switch-reel {
+    // As wide as fits, but never taller than 80vh / 720px.
+    width: min(100%, calc(min(80vh, 720px) * 9 / 16));
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .video-switch-toggle {
+    margin-top: 0.4rem;
+    text-align: right;
+    font-family: $swiss-sans;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+
+    a {
+      color: var(--global-text-color-light);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+}
+
 // ── Publications page: type sections ───────────────────────────────────────
 .publications h2.pubtype {
   font-family: $swiss-sans;
